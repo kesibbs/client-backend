@@ -1,0 +1,25 @@
+# Default values for client-backend.
+# Environment-specific overrides live in devel.yaml / production.yaml.
+
+replicaCount: 1
+
+image:
+  # repository must be provided by an environment values file
+  repository: ""
+  tag: latest
+  pullPolicy: Always
+
+labels:
+  stage: test
+
+service:
+  port: 8080
+
+route:
+  enabled: true
+  # host defaults to <release>-<namespace>.apps.lab.predictiv.app
+  host: ""
+  tls:
+    enabled: false
+
+resources: {}

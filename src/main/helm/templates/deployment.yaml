@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "client-backend.fullname" . }}
+  labels:
+    {{- include "client-backend.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "client-backend.fullname" . }}
+  template:
+    metadata:
+      labels:
+        {{- include "client-backend.labels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: client-backend
+          image: "{{ required "image.repository must be set in a values file" .Values.image.repository }}:{{ .Values.image.tag }}"
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8080
+          {{- with .Values.resources }}
+          resources:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}

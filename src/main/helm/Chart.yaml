@@ -1,0 +1,6 @@
+apiVersion: v2
+name: client-backend
+description: Client backend service for the finesmart platform
+type: application
+version: 1.0.0
+appVersion: "1.0"
