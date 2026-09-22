@@ -1,2 +1,8 @@
-# Environment values for the devel deployment.
-# Add the values required by the practice task here.
+image:
+  repository: image-registry.openshift-image-registry.svc:5000/devel/client-backend
+labels:
+  stage: devel
+resources:
+  limits:
+    cpu: 25m
+    memory: 512Mi

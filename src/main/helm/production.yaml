@@ -1,2 +1,12 @@
-# Environment values for the production deployment.
-# Add the values required by the practice task here.
+image:
+  repository: image-registry.openshift-image-registry.svc:5000/prod/client-backend
+labels:
+  stage: production
+replicaCount: 5
+route:
+  tls:
+    enabled: true
+resources:
+  limits:
+    cpu: 500m
+    memory: 1Gi
